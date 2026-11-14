@@ -8,18 +8,18 @@ public class Sorter
         // Make sure `numbers` is unchanged.
         // Sort from least to greatest.
         
-        if(numbers.size() == 1 || numbers.size() == 0) return numbers;
-        ArrayList<Integer> result = new ArrayList(numbers);
+        ArrayList<Integer> result = new ArrayList<>(numbers);
+        if(numbers.size() == 1 || numbers.size() == 0) return result;
         if(numbers.size() < 32) return insertionSort(result);
         
         int mid = result.size() / 2;
         
-        ArrayList<Integer> arrayLeft = new ArrayList();
+        ArrayList<Integer> arrayLeft = new ArrayList<>();
         for(int i = 0; i < mid; i++){
             arrayLeft.add(result.get(i));
         }
         
-        ArrayList<Integer> arrayRight = new ArrayList();
+        ArrayList<Integer> arrayRight = new ArrayList<>();
         for(int i = mid; i < result.size(); i++){
             arrayRight.add(result.get(i));
         }
@@ -32,7 +32,7 @@ public class Sorter
     
     public static ArrayList<Integer> merge(ArrayList<Integer> left, ArrayList<Integer> right){
     
-        ArrayList<Integer> merged = new ArrayList();
+        ArrayList<Integer> merged = new ArrayList<>();
         
         int x = 0;
         int y = 0;
@@ -74,6 +74,4 @@ public class Sorter
         }
         return array;
     }
-    
-    
 }
